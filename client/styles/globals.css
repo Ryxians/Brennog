@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+    :root {
+        --background: #faf6f0;
+        --foreground: #503047;
+
+        --card: #f5ede3;
+        --card-foreground: #503047;
+
+        --popover: #faf6f0;
+        --popover-foreground: #503047;
+
+        --primary: #5688c7;
+        --primary-foreground: #faf6f0;
+
+        --secondary: #f4dab8;
+        --secondary-foreground: #503047;
+
+        --muted: #efe5d9;
+        --muted-foreground: #6b4d62;
+
+        --accent: #c8553d;
+        --accent-foreground: #faf6f0;
+
+        --destructive: #f71735;
+        --destructive-foreground: #faf6f0;
+
+        --border: #e5d9cb;
+        --input: #e5d9cb;
+        --ring: #5688c7;
+
+        --radius: 0.5rem;
+
+        --chart-1: #5688c7;
+        --chart-2: #c8553d;
+        --chart-3: #503047;
+        --chart-4: #f4dab8;
+        --chart-5: #f71735;
+
+        --sidebar: #f5ede3;
+        --sidebar-foreground: #503047;
+        --sidebar-primary: #5688c7;
+        --sidebar-primary-foreground: #faf6f0;
+        --sidebar-accent: #f4dab8;
+        --sidebar-accent-foreground: #503047;
+        --sidebar-border: #e5d9cb;
+        --sidebar-ring: #5688c7;
+    }
+
+    .dark {
+        --background: #3d2538;
+        --foreground: #f4dab8;
+
+        --card: #4a2e44;
+        --card-foreground: #f4dab8;
+
+        --popover: #3d2538;
+        --popover-foreground: #f4dab8;
+
+        --primary: #5688c7;
+        --primary-foreground: #1a1015;
+
+        --secondary: #503047;
+        --secondary-foreground: #f4dab8;
+
+        --muted: #5a3a52;
+        --muted-foreground: #c9b89e;
+
+        --accent: #c8553d;
+        --accent-foreground: #faf6f0;
+
+        --destructive: #f71735;
+        --destructive-foreground: #faf6f0;
+
+        --border: #6b4d62;
+        --input: #6b4d62;
+        --ring: #5688c7;
+
+        --chart-1: #6a9ad4;
+        --chart-2: #d4695a;
+        --chart-3: #f4dab8;
+        --chart-4: #f7505f;
+        --chart-5: #7a5a70;
+
+        --sidebar: #4a2e44;
+        --sidebar-foreground: #f4dab8;
+        --sidebar-primary: #5688c7;
+        --sidebar-primary-foreground: #1a1015;
+        --sidebar-accent: #5a3a52;
+        --sidebar-accent-foreground: #f4dab8;
+        --sidebar-border: #6b4d62;
+        --sidebar-ring: #5688c7;
+    }
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
