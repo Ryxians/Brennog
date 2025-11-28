@@ -1,5 +1,5 @@
 import { type PropsWithChildren, useState } from "react"
-import * as React from "react"
+import type * as React from "react"
 import { createRootRoute, Link, Outlet } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"

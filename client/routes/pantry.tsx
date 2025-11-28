@@ -41,12 +41,6 @@ function PantryPage() {
     const queryClient = useQueryClient()
     const [showAddForm, setShowAddForm] = useState(false)
 
-    // Redirect to login if not authenticated
-    if (!sessionLoading && !session) {
-        window.location.href = "/login"
-        return null
-    }
-
     const { data: pantryItems = [], isLoading: pantryLoading } = useQuery<PantryItem[]>({
         queryKey: ["pantry"],
         queryFn: async () => {
@@ -74,6 +68,12 @@ function PantryPage() {
         },
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ["pantry"] }),
     })
+
+    // Redirect to login if not authenticated (after all hooks)
+    if (!sessionLoading && !session) {
+        window.location.href = "/login"
+        return null
+    }
 
     if (sessionLoading || pantryLoading) {
         return <div className="text-center py-8">Loading...</div>
@@ -234,7 +234,7 @@ function AddPantryItemForm({
 
             const res = await api.api.pantry.$post({
                 json: {
-                    ingredientId: parseInt(finalIngredientId),
+                    ingredientId: parseInt(finalIngredientId, 10),
                     quantity: parseFloat(quantity),
                     unit,
                     expirationDate: expirationDate

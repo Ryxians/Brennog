@@ -26,7 +26,11 @@ declare module "@tanstack/react-router" {
 
 const queryClient = new QueryClient()
 
-const rootElement = document.getElementById("root")!
+const rootElement = document.getElementById("root")
+if (!rootElement) {
+    throw new Error("Root element not found")
+}
+
 const app = (
     <StrictMode>
         <QueryClientProvider client={queryClient}>
@@ -36,8 +40,10 @@ const app = (
 )
 
 if (import.meta.hot) {
-    const root = (import.meta.hot.data.root ??= createRoot(rootElement))
-    root.render(app)
+    if (!import.meta.hot.data.root) {
+        import.meta.hot.data.root = createRoot(rootElement)
+    }
+    import.meta.hot.data.root.render(app)
 } else {
     createRoot(rootElement).render(app)
 }
