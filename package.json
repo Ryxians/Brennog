@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "start:dev": "bun --hot server/index.ts",
-    "start:prod": "NODE_ENV=production bun server/index.ts"
+    "start:prod": "NODE_ENV=production bun server/index.ts",
+    "db:generate": "bunx drizzle-kit generate",
+    "db:migrate": "bunx drizzle-kit migrate"
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -19,6 +21,8 @@
   "dependencies": {
     "@tanstack/react-query": "^5.90.11",
     "@tanstack/react-router": "^1.139.10",
+    "better-auth": "^1.4.3",
+    "bun-plugin-tailwind": "^0.1.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dotenv": "^17.2.3",
@@ -27,6 +31,7 @@
     "lucide-react": "^0.555.0",
     "mysql2": "^3.15.3",
     "react": "^19.2.0",
+    "react-aria-components": "^1.13.0",
     "react-dom": "^19.2.0",
     "tailwind-merge": "^3.4.0",
     "tailwindcss": "^4.1.17",

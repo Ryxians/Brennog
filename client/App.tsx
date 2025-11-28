@@ -1,44 +1,43 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { RouterProvider, createRouter } from "@tanstack/react-router";
-import {
-    useQuery,
-    useMutation,
-    useQueryClient,
-    QueryClient,
-    QueryClientProvider,
-} from "@tanstack/react-query";
-import {rootRoute} from "./components/layout.tsx";
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import { RouterProvider, createRouter } from "@tanstack/react-router"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { rootRoute } from "./components/layout.tsx"
+import { homeRoute } from "./routes/home.tsx"
+import { loginRoute } from "./routes/login.tsx"
+import { registerRoute } from "./routes/register.tsx"
+import { pantryRoute } from "./routes/pantry.tsx"
+import "@/styles/globals.css"
 
 const routeTree = rootRoute.addChildren([
-   // Routes go here
-]);
+    homeRoute,
+    loginRoute,
+    registerRoute,
+    pantryRoute,
+])
 
-const router = createRouter({ routeTree });
+const router = createRouter({ routeTree })
 
 declare module "@tanstack/react-router" {
     interface Register {
-        router: typeof router;
+        router: typeof router
     }
 }
 
-// Create a client
-const queryClient = new QueryClient();
+const queryClient = new QueryClient()
 
-const rootElement = document.getElementById("root")!;
+const rootElement = document.getElementById("root")!
 const app = (
     <StrictMode>
         <QueryClientProvider client={queryClient}>
             <RouterProvider router={router} />
         </QueryClientProvider>
     </StrictMode>
-);
+)
 
 if (import.meta.hot) {
-    // With hot module reloading, `import.meta.hot.data` is persisted.
-    const root = (import.meta.hot.data.root ??= createRoot(rootElement));
-    root.render(app);
+    const root = (import.meta.hot.data.root ??= createRoot(rootElement))
+    root.render(app)
 } else {
-    // The hot module reloading API is not available in production.
-    createRoot(rootElement).render(app);
+    createRoot(rootElement).render(app)
 }
